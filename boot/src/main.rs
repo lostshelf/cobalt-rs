@@ -67,7 +67,7 @@ fn load_data(drive_num: u8) {
 
 fn write_str(s: &[u8]) {
     for i in s {
-        write_char(i);
+        write_char(*i);
     }
 }
 
