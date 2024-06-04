@@ -30,4 +30,7 @@ SECTIONS {
     {
         SHORT(0xAA55)
     }
+
+    . = 0x1000;
+    _kernel_start = .;
 }
