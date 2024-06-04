@@ -8,16 +8,16 @@ SECTIONS {
 
     .boot :
     {
-        *(.boot)
+        *(.boot .boot.*)
     }
     .text :
     {
-        *(.text)
+        *(.text .text.*)
     }
 
     .data :
     {
-        *(.data)
+        *(.data .data.*)
     }
 
     . = 0x7c00 + 510;
