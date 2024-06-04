@@ -1,0 +1,35 @@
+[package]
+name = "cobalt-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Hadi Faraz"]
+
+[build-dependencies]
+llvm-tools = "0.1.1"
+
+[workspace]
+members = [
+    "boot",
+    "kernel"
+]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = false
+debug = true
+overflow-checks = true
+
+[profile.boot]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+overflow-checks = false
+
+[profile.kernel]
+inherits = "release"
+# TODO:

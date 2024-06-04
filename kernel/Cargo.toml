@@ -1,0 +1,6 @@
+[package]
+name = "cobalt-kernel"
+edition = "2021"
+
+[profile.kernel]
+panic = "abort"
