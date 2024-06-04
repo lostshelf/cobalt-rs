@@ -18,8 +18,8 @@ panic = "abort"
 
 [profile.release]
 panic = "abort"
-lto = false
-debug = true
+lto = true
+debug = false
 overflow-checks = true
 
 [profile.boot]
@@ -32,4 +32,3 @@ overflow-checks = false
 
 [profile.kernel]
 inherits = "release"
-# TODO:
