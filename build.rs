@@ -33,6 +33,7 @@ fn build_boot(out_dir: &Path) -> PathBuf {
     cmd.arg("-Zbuild-std=core")
         .arg("-Zbuild-std-features=compiler-builtins-mem");
     cmd.arg("--root").arg(out_dir);
+    
     cmd.env_remove("RUSTFLAGS");
     cmd.env_remove("CARGO_ENCODED_FLAGS");
     cmd.env_remove("RUSTC_WORKSPACE_WRAPPER");
@@ -49,7 +50,7 @@ fn build_boot(out_dir: &Path) -> PathBuf {
 
         path
     } else {
-        PathBuf::new()
+        panic!("there should probably be a path to the elf")
     };
 
     convert_elf_to_bin(elf_path)
