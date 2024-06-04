@@ -9,6 +9,7 @@ global_asm!(include_str!("boot.asm"));
 #[no_mangle]
 #[allow(dead_code)]
 extern "C" fn bootloader(_disk_num: u8) {
+    unsafe { asm!("sti"); }
 }
 
 #[panic_handler]
