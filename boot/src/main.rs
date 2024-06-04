@@ -13,6 +13,8 @@ extern "C" fn bootloader(_disk_num: u8) {
 
     set_cursor_pos(0, 0);
     write_char(b'X');
+    set_cursor_pos(0, 1);
+    write_str(b"balls");
 }
 
  fn set_cursor_pos(x: u8, y: u8) {
@@ -41,6 +43,12 @@ fn write_char(c: u8) {
             "int 0x10",
             c = in(reg_byte) c
         );
+    }
+}
+
+fn write_str(s: &[u8]) {
+    for i in s {
+        write_char(*i);
     }
 }
 
