@@ -6,6 +6,10 @@ use core::arch::{asm, global_asm};
 
 global_asm!(include_str!("boot.asm"));
 
+extern "C" {
+    static _kernel_start: u8;
+}
+
 #[no_mangle]
 #[allow(dead_code)]
 extern "C" fn bootloader(_disk_num: u8) {
@@ -46,9 +50,24 @@ fn write_char(c: u8) {
     }
 }
 
+fn load_data(drive_num: u8) {
+    unsafe {
+        asm!(
+            "mov ah, 0x02",
+            "mov al, 0x01",
+            "mov ch, 0x00",
+            "mov cl, 0x02",
+            "mov dh, 0x01",
+            "mov dl, {drive_num}",
+            "int 0x13",
+            drive_num = in(reg_byte) drive_num
+        )
+    }
+}
+
 fn write_str(s: &[u8]) {
     for i in s {
-        write_char(*i);
+        write_char(i);
     }
 }
 
