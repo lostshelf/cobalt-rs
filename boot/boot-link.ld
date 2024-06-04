@@ -18,9 +18,9 @@ SECTIONS {
     {
         *(.rodata .rodata.*)
     }
-    }
     .data :
     {
+        *(.rodata .rodata.*)
         *(.data .data.*)
     }
 
