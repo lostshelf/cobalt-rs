@@ -2,9 +2,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 fn main() {
-    let out_dir = PathBuf::from(".\\OUTPUT\\");
-
-    let boot_path = build_boot(&out_dir);
+    let boot_out_dir = PathBuf::from("./target/output");
+    let boot_path = build_boot(&boot_out_dir);
 
     println!(
         "cargo:rustc-env=BOOT_PATH={}",
@@ -87,6 +86,5 @@ fn convert_elf_to_bin(elf_path: PathBuf) -> PathBuf {
 
 #[allow(unused)]
 fn build_kernel(out_dir: &Path) -> PathBuf {
-
-    PathBuf::new()
+    unimplemented!();
 }
