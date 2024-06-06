@@ -4,11 +4,3 @@ authors = ["Hadi Faraz"]
 edition = "2021"
 
 [dependencies]
-
-[profile.boot]
-inherits = "release"
-opt-level = "s"
-lto = true
-codegen-units = 1
-debug = false
-overflow-checks = false
