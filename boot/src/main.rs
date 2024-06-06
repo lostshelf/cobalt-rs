@@ -17,17 +17,19 @@ extern "C" fn bootloader(_disk_num: u8) {
 
     set_cursor_pos(0, 0);
     write_char(b'X');
-    set_cursor_pos(0, 1);
-    write_str(b"balls");
+    set_cursor_pos(3, 2);
+    write_char(b'A');
 }
 
+#[no_mangle]
+#[inline(never)]
  fn set_cursor_pos(x: u8, y: u8) {
     unsafe {
         asm!(
-            "mov ah, 0x2",
-            "mov bh, 0",
-            "mov dh, {x}",
-            "mov dl, {y}",
+            "mov ah, 0x02",
+            "mov bh, 0x00",
+            "mov dh, {y}",
+            "mov dl, {x}",
             "int 0x10",
             x = in(reg_byte) x,
             y = in(reg_byte) y
@@ -50,6 +52,7 @@ fn write_char(c: u8) {
     }
 }
 
+#[allow(dead_code)]
 fn load_data(drive_num: u8) {
     unsafe {
         asm!(
@@ -65,6 +68,7 @@ fn load_data(drive_num: u8) {
     }
 }
 
+#[allow(unused)]
 fn write_str(s: &[u8]) {
     for i in s {
         write_char(*i);
