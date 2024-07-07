@@ -28,12 +28,15 @@ check_int13h_extensions:
     mov ah, 0x41
     mov bx, 0x55aa
     int 0x13
-    # jc fail # Implement this later since I dont even need it
+    jc fail
     pop ax
 
 rust:
     push dx
     call bootloader
+
+fail:
+    jmp spin
 
 spin:
     hlt

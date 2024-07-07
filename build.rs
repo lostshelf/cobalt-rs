@@ -11,6 +11,16 @@ fn main() {
     );
 }
 
+fn create_symbol_file(bin_path: &PathBuf){
+    let strip_file = Command::new("strip")
+        .arg("--only-keep-debug")
+        .arg(bin_path)
+        .arg("-o")
+        .arg("./target/output/bin/cobalt-bios-boot.elf")
+        .output()
+        .expect("Unable to create stripped debug file");
+}
+
 fn build_boot(out_dir: &Path) -> PathBuf {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
 
@@ -37,6 +47,8 @@ fn build_boot(out_dir: &Path) -> PathBuf {
     cmd.env_remove("CARGO_ENCODED_FLAGS");
     cmd.env_remove("RUSTC_WORKSPACE_WRAPPER");
 
+    cmd.env("RUSTFLAGS", "-Zmir-opt-level=0");
+
     let status = cmd.status().expect("failed to run cargo install for bootloader");
 
     let elf_path = if status.success() {
@@ -51,6 +63,8 @@ fn build_boot(out_dir: &Path) -> PathBuf {
     } else {
         panic!("there should probably be a path to the elf")
     };
+
+    create_symbol_file(&elf_path);
 
     convert_elf_to_bin(elf_path)
 }

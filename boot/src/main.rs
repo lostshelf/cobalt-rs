@@ -15,19 +15,18 @@ extern "C" {
 extern "C" fn bootloader(_disk_num: u8) {
     unsafe { asm!("sti"); }
 
-    set_cursor_pos(0, 0);
+    set_cursor_pos(1, 1);
     write_char(b'X');
-    set_cursor_pos(3, 2);
-    write_char(b'A');
 }
 
 #[no_mangle]
-#[inline(never)]
  fn set_cursor_pos(x: u8, y: u8) {
     unsafe {
         asm!(
             "mov ah, 0x02",
-            "mov bh, 0x00",
+            "mov bh, 0x07",
+            "mov ch, 0x00",
+            "mov cl, 0x00",
             "mov dh, {y}",
             "mov dl, {x}",
             "int 0x10",
