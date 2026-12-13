@@ -1,8 +1,6 @@
 # Cobalt OS
 > Fun little side project I wrote
 
-Follows none of the modern standards (like partitions, UEFI, proper file system, ram disks) because I am too lazy to learn how to implement that (yet).
-
 ## Usage
 You're going to have to [build](#building) it yourself for the time being.
 
